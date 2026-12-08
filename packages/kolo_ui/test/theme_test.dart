@@ -41,6 +41,26 @@ void main() {
     }
   }
 
+  testWidgets('a floating label stays inside its field', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: koloTheme(seed: seeds['Bloody']!, brightness: Brightness.light),
+        home: const Material(
+          child: Center(
+            child: TextField(decoration: InputDecoration(labelText: 'Name')),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.byType(TextField));
+    await tester.pumpAndSettle();
+
+    expect(
+      tester.getTopLeft(find.text('Name')).dy,
+      greaterThanOrEqualTo(tester.getTopLeft(find.byType(TextField)).dy),
+    );
+  });
+
   test('an app adds its colors without losing the shared ones', () {
     final theme = koloTheme(
       seed: seeds['Pedali']!,

@@ -120,8 +120,9 @@ ThemeData _build(Color seed, Brightness brightness) {
   const containerShape = RoundedRectangleBorder(
     borderRadius: KoloRadius.container,
   );
-  OutlineInputBorder inputBorder(BorderSide side) =>
-      OutlineInputBorder(borderRadius: KoloRadius.inner, borderSide: side);
+  // An outline border would put the floating label across the edge of the fill.
+  UnderlineInputBorder inputBorder(BorderSide side) =>
+      UnderlineInputBorder(borderRadius: KoloRadius.inner, borderSide: side);
 
   return base.copyWith(
     textTheme: text,
