@@ -14,6 +14,29 @@ enum GallerySeed {
   final IconData icon;
 }
 
+const galleryAchievements = [
+  KoloAchievement(
+    icon: Icons.route_rounded,
+    title: 'First one',
+    description: 'Earned and ready to share.',
+    achieved: true,
+  ),
+  KoloAchievement(
+    icon: Icons.timer_rounded,
+    title: 'Ten in a row',
+    description: 'Still on the way.',
+    achieved: false,
+    progress: 0.6,
+    progressText: '6 of 10',
+  ),
+  KoloAchievement(
+    icon: Icons.emoji_events_rounded,
+    title: 'Hundred',
+    description: 'Still on the way.',
+    achieved: false,
+  ),
+];
+
 class GalleryScreen extends StatelessWidget {
   const GalleryScreen({super.key, required this.app, required this.onApp});
 
@@ -108,6 +131,27 @@ class GalleryScreen extends StatelessWidget {
                 onChanged: (_) {},
               ),
             ],
+          ),
+          const SizedBox(height: KoloSpace.md),
+          KoloAchievementSection(
+            title: 'Achievements',
+            achievements: galleryAchievements,
+            onShare: (_) {},
+          ),
+          Center(
+            child: TextButton(
+              onPressed: () => Navigator.push(
+                context,
+                MaterialPageRoute<void>(
+                  builder: (_) => KoloAchievementUnlockScreen(
+                    achievements: galleryAchievements,
+                    onShare: (_) {},
+                    onViewAll: () {},
+                  ),
+                ),
+              ),
+              child: const Text('Show the unlock screen'),
+            ),
           ),
           const SizedBox(height: KoloSpace.md),
           const TextField(decoration: InputDecoration(labelText: 'Name')),

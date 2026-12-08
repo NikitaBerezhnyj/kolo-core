@@ -87,12 +87,27 @@ void main() {
 
   for (final brightness in Brightness.values) {
     testWidgets('gallery ${brightness.name}', (tester) async {
-      await shoot(tester, 'gallery-${brightness.name}', const Size(400, 1560), [
+      await shoot(tester, 'gallery-${brightness.name}', const Size(400, 1800), [
         for (final app in GallerySeed.values)
           (app, brightness, GalleryScreen(app: app, onApp: (_) {})),
       ]);
     });
   }
+
+  testWidgets('achievement unlock', (tester) async {
+    await shoot(tester, 'unlock', const Size(400, 720), [
+      for (final brightness in Brightness.values)
+        (
+          GallerySeed.bloody,
+          brightness,
+          KoloAchievementUnlockScreen(
+            achievements: galleryAchievements,
+            onShare: (_) {},
+            onViewAll: () {},
+          ),
+        ),
+    ]);
+  });
 
   testWidgets('settings', (tester) async {
     await shoot(tester, 'settings', const Size(400, 720), [
