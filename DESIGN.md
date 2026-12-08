@@ -140,7 +140,7 @@ Material widgets are already themed. Use them directly; do not wrap them.
 | Grouped rows | `KoloSection` with `ListTile`, `SwitchListTile` |
 | Free-form block | `Card` |
 | Icon badge, done day | `KoloMark` (`filled` when earned or done) |
-| Achievements | `KoloAchievementSection`, `KoloAchievementUnlockScreen` |
+| Achievements | `KoloAchievementSection`, `KoloAchievementUnlockScreen`; levels of one icon differ by `badge` |
 | Pager position | `KoloPageDots` |
 | Nothing to show / failed | `KoloEmptyState`, `KoloErrorState` |
 | Loading | `KoloSkeleton` in the shape of the content; `KoloListSkeleton` for a list of cards |

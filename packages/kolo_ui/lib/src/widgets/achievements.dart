@@ -14,6 +14,7 @@ class KoloAchievement {
     required this.title,
     required this.description,
     required this.achieved,
+    this.badge,
     this.progress,
     this.progressText,
   });
@@ -22,6 +23,10 @@ class KoloAchievement {
   final String title;
   final String description;
   final bool achieved;
+
+  /// A very short mark on the circle, like a level number, that tells apart
+  /// achievements sharing an icon.
+  final String? badge;
 
   /// From 0 to 1, shown with [progressText] until it is achieved.
   final double? progress;
@@ -76,23 +81,67 @@ class KoloAchievementSection extends StatelessWidget {
   );
 }
 
-class _Badge extends StatelessWidget {
-  const _Badge(this.achievement);
+class _Medal extends StatelessWidget {
+  const _Medal(this.achievement, {this.size = 80});
 
   final KoloAchievement achievement;
+  final double size;
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
+    final theme = Theme.of(context);
+    final cs = theme.colorScheme;
     final achieved = achievement.achieved;
-    return ExcludeSemantics(
+    final badge = achievement.badge;
+    final mark = ExcludeSemantics(
       child: KoloMark(
         achievement.icon,
-        size: 80,
+        size: size,
         filled: achieved,
         background: achieved ? null : cs.surfaceContainerHighest,
         color: achieved ? null : cs.onSurfaceVariant,
       ),
+    );
+    if (badge == null) return mark;
+
+    final height = size * 0.35;
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        mark,
+        PositionedDirectional(
+          end: -KoloSpace.xs,
+          bottom: -KoloSpace.xs,
+          child: Container(
+            height: height,
+            constraints: BoxConstraints(minWidth: height),
+            padding: const EdgeInsets.symmetric(horizontal: KoloSpace.xs),
+            decoration: ShapeDecoration(
+              color: achieved ? cs.primaryContainer : cs.onSurfaceVariant,
+              shape: StadiumBorder(
+                side: BorderSide(
+                  color: theme.cardTheme.color ?? cs.surface,
+                  width: 2,
+                ),
+              ),
+            ),
+            // The pill has a fixed place on the circle, so it ignores text
+            // scaling; the details repeat the number in words.
+            child: Center(
+              widthFactor: 1,
+              child: Text(
+                badge,
+                textScaler: TextScaler.noScaling,
+                style: theme.textTheme.labelLarge?.copyWith(
+                  fontSize: height * 0.5,
+                  height: 1,
+                  color: achieved ? cs.onPrimaryContainer : cs.surface,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
@@ -122,7 +171,7 @@ class _Tile extends StatelessWidget {
           ),
           child: Column(
             children: [
-              _Badge(achievement),
+              _Medal(achievement),
               const SizedBox(height: KoloSpace.sm),
               Text(
                 achievement.title,
@@ -162,7 +211,7 @@ class _Details extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Center(child: _Badge(achievement)),
+            Center(child: _Medal(achievement)),
             const SizedBox(height: KoloSpace.md),
             Text(
               achievement.title,
@@ -315,9 +364,7 @@ class _Page extends StatelessWidget {
               padding: const EdgeInsets.all(KoloSpace.lg),
               child: Column(
                 children: [
-                  ExcludeSemantics(
-                    child: KoloMark(achievement.icon, size: 120, filled: true),
-                  ),
+                  _Medal(achievement, size: 120),
                   const SizedBox(height: KoloSpace.md),
                   Text(
                     KoloLocalizations.of(context).achievementUnlocked,

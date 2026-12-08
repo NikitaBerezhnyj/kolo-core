@@ -20,12 +20,14 @@ const galleryAchievements = [
     title: 'First one',
     description: 'Earned and ready to share.',
     achieved: true,
+    badge: '1',
   ),
   KoloAchievement(
     icon: Icons.timer_rounded,
     title: 'Ten in a row',
     description: 'Still on the way.',
     achieved: false,
+    badge: '10',
     progress: 0.6,
     progressText: '6 of 10',
   ),
@@ -34,6 +36,7 @@ const galleryAchievements = [
     title: 'Hundred',
     description: 'Still on the way.',
     achieved: false,
+    badge: '100',
   ),
 ];
 

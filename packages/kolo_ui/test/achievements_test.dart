@@ -16,6 +16,7 @@ const locked = KoloAchievement(
   title: '100 km',
   description: 'Ride 100 km at once',
   achieved: false,
+  badge: '100',
   progress: 0.4,
   progressText: '40 of 100 km',
 );
@@ -35,8 +36,10 @@ void main() {
       ),
     );
 
+    expect(find.text('100'), findsOneWidget);
     await tester.tap(find.text('100 km'));
     await tester.pumpAndSettle();
+    expect(find.text('100'), findsNWidgets(2));
     expect(find.text('40 of 100 km'), findsOneWidget);
     expect(find.text('Share'), findsNothing);
 
