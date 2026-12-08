@@ -10,6 +10,7 @@
   "delete": "Supprimer",
   "retry": "Réessayer",
   "share": "Partager",
+  "shareImageError": "Impossible de préparer l’image",
   "errorTitle": "Une erreur est survenue",
   "achievementUnlocked": "Nouveau succès",
   "achievementCompleted": "Accompli",

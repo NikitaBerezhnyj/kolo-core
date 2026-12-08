@@ -39,6 +39,9 @@ class KoloLocalizationsUk extends KoloLocalizations {
   String get share => 'Поділитися';
 
   @override
+  String get shareImageError => 'Не вдалося підготувати зображення';
+
+  @override
   String get errorTitle => 'Щось пішло не так';
 
   @override

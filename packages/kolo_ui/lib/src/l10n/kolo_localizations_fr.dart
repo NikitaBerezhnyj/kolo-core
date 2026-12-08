@@ -39,6 +39,9 @@ class KoloLocalizationsFr extends KoloLocalizations {
   String get share => 'Partager';
 
   @override
+  String get shareImageError => 'Impossible de préparer l’image';
+
+  @override
   String get errorTitle => 'Une erreur est survenue';
 
   @override

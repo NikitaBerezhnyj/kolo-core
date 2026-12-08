@@ -10,6 +10,7 @@
   "delete": "Видалити",
   "retry": "Спробувати ще",
   "share": "Поділитися",
+  "shareImageError": "Не вдалося підготувати зображення",
   "errorTitle": "Щось пішло не так",
   "achievementUnlocked": "Нове досягнення",
   "achievementCompleted": "Виконано",

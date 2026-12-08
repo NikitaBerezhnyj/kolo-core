@@ -162,6 +162,12 @@ abstract class KoloLocalizations {
   /// **'Share'**
   String get share;
 
+  /// No description provided for @shareImageError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t prepare the image'**
+  String get shareImageError;
+
   /// No description provided for @errorTitle.
   ///
   /// In en, this message translates to:

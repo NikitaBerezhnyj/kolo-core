@@ -10,6 +10,7 @@
   "delete": "Delete",
   "retry": "Try again",
   "share": "Share",
+  "shareImageError": "Couldn't prepare the image",
   "errorTitle": "Something went wrong",
   "achievementUnlocked": "New achievement",
   "achievementCompleted": "Completed",
