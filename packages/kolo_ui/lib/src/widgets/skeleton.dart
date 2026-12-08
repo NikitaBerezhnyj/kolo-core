@@ -58,3 +58,28 @@ class _KoloSkeletonState extends State<KoloSkeleton>
     );
   }
 }
+
+/// The skeleton of a list of cards.
+class KoloListSkeleton extends StatelessWidget {
+  const KoloListSkeleton({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final side = koloSidePadding(MediaQuery.sizeOf(context).width);
+    return ListView(
+      physics: const NeverScrollableScrollPhysics(),
+      padding: EdgeInsets.symmetric(horizontal: side, vertical: KoloSpace.md),
+      children: [
+        for (var i = 0; i < 4; i++)
+          const Padding(
+            padding: EdgeInsets.only(bottom: KoloSpace.sm),
+            child: KoloSkeleton(
+              width: double.infinity,
+              height: 72,
+              borderRadius: KoloRadius.container,
+            ),
+          ),
+      ],
+    );
+  }
+}

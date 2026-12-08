@@ -58,6 +58,13 @@ void main() {
     expect(find.text('rain'), findsOneWidget);
   });
 
+  testWidgets('the list skeleton fits a short space', (tester) async {
+    await tester.pumpWidget(
+      host(const SizedBox(height: 100, child: KoloListSkeleton())),
+    );
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('error state retries, in the chosen language', (tester) async {
     var retries = 0;
     await tester.pumpWidget(
