@@ -1,6 +1,6 @@
 name: kolo_app
 description: App shell of the Kolo apps - startup, theme mode, language, settings.
-version: 0.3.0
+version: 0.3.1
 publish_to: none
 resolution: workspace
 environment:

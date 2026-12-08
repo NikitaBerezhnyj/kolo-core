@@ -1,6 +1,6 @@
 name: kolo_share
 description: Sharing of files and card images in the Kolo apps.
-version: 0.3.0
+version: 0.3.1
 publish_to: none
 resolution: workspace
 environment:
