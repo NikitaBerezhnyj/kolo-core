@@ -20,7 +20,7 @@ class KoloBottomAction extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final side = KoloSpace.md + koloGutter(MediaQuery.sizeOf(context).width);
+    final side = koloSidePadding(MediaQuery.sizeOf(context).width);
     return SafeArea(
       child: Padding(
         padding: EdgeInsets.fromLTRB(side, KoloSpace.sm, side, KoloSpace.md),

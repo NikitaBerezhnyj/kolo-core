@@ -25,3 +25,6 @@ const koloMaxContentWidth = 600.0;
 
 /// The side margin that centres a [koloMaxContentWidth] column in [width].
 double koloGutter(double width) => max(0, (width - koloMaxContentWidth) / 2);
+
+/// The side padding of screen content at [width].
+double koloSidePadding(double width) => KoloSpace.md + koloGutter(width);

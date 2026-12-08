@@ -15,7 +15,7 @@ class KoloSettingsScreen extends ConsumerWidget {
     final t = KoloLocalizations.of(context);
     final selectedMode = ref.watch(themeModeProvider);
     final language = ref.watch(localeProvider).languageCode;
-    final side = KoloSpace.md + koloGutter(MediaQuery.sizeOf(context).width);
+    final side = koloSidePadding(MediaQuery.sizeOf(context).width);
 
     return Scaffold(
       appBar: KoloAppBar(title: t.settingsTitle),
