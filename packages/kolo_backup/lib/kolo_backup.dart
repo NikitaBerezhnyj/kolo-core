@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:file_picker/file_picker.dart';
 import 'package:kolo_share/kolo_share.dart';
 
+export 'package:kolo_share/kolo_share.dart';
+
 /// An app's backup file: JSON that names the app and the version of [data]'s
 /// layout. The app decides what goes into the data and how it is restored.
 class KoloBackup {

@@ -39,7 +39,7 @@ class MyApp extends StatelessWidget {
 }
 ```
 
-`package:kolo_app/kolo_app.dart` also exports `kolo_ui`.
+`package:kolo_app/kolo_app.dart` also exports `kolo_ui`, and `kolo_backup` exports `kolo_share`. List only the top Kolo package an app uses: pub treats a package that also arrives through another one as a second source and fails to resolve.
 
 Outside the widget tree, such as in a background callback, `koloLanguageCode(prefs)` gives the app's language.
 
@@ -66,7 +66,7 @@ The package cannot provide these, so the app does:
 
 ## Sharing and backups
 
-Add `kolo_share` or `kolo_backup` the same way as `kolo_app`, with the matching `path` and the same `ref`.
+Add `kolo_share`, or `kolo_backup` if the app also has backups, the same way as `kolo_app`, with the matching `path` and the same `ref`.
 
 - `koloShareFile` and `KoloShareCardScreen` come from `kolo_share`.
 - `KoloBackup` from `kolo_backup` writes, shares and picks the backup file. The app decides what goes into it and whether restoring replaces or merges.
