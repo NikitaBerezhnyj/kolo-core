@@ -44,7 +44,8 @@ kolo-core/
     kolo_ui/             flutter
     kolo_app/            kolo_ui, riverpod, shared_preferences, flutter_localizations
     kolo_notifications/  flutter_local_notifications, timezone, flutter_timezone
-    kolo_share/          share_plus, path_provider, file_picker
+    kolo_share/          share_plus: картинка з картки та файли
+    kolo_backup/         kolo_share, file_picker: файл бекапу
   example/               галерея: усі віджети, 4 seed-кольори, світла/темна
   .github/workflows/     тести Core + reusable workflow релізу застосунків
 ```
@@ -86,13 +87,22 @@ dependencies:
 Тексти `NotificationStrings` в обох застосунках можна замінити на ARB через
 `lookupAppLocalizations(locale)` — це зміна застосунків, не Core.
 
-## kolo_share
+## kolo_share і kolo_backup
+
+Це дві різні речі з різними нативними плагінами, тому два пакети, а не один із налаштуваннями:
+Flutter збирає кожен плагін із залежностей, і прапорець не прибрав би `file_picker` з Pedali.
+
+`kolo_share` (Bloody, Journi, Pedali):
 
 - `captureAndShare(boundaryKey)` і `ShareCardScreen(card)` — з Pedali (краща реалізація, ніж offstage overlay у Bloody).
-- `shareFile(name, bytes, mimeType)`, `pickFile()`.
-- Конверт бекапу `{format, version, data}` з перевіркою, за зразком `backup_format.dart` Journi.
-  Серіалізація таблиць і злиття даних лишаються в застосунку. Старі бекапи Bloody
-  (без `format`) і Journi (без `data`) мають і далі імпортуватись.
+- `shareFile(name, bytes, mimeType)`.
+
+`kolo_backup` (Bloody, Journi; Daili — третій):
+
+- Конверт `{format, version, data}` з перевіркою, за зразком `backup_format.dart` Journi.
+- Поширення файлу бекапу та вибір файлу з результатом: скасовано, не бекап або дані.
+
+У застосунку лишається: серіалізація таблиць, заміна чи злиття даних, підтвердження й повідомлення.
 
 ## Не виносимо
 
@@ -117,7 +127,7 @@ dependencies:
 2. **Pedali — перший споживач**: тема, шапка, стани, діалог, налаштування з Core; прибрати splash. _Зроблено в гілці `feat/kolo-core`, перевірено на емуляторі; GPS чекає перевірки на телефоні. Реліз на GitHub для Core не потрібен: застосунки тягнуть git-тег._
 3. **Journi**: тема, налаштування, шапка, стани, головна дія з Core. _Зроблено в гілці `feat/kolo-core`, перевірено на емуляторі._
 4. **Bloody** (з прибиранням splash). Змінюється найбільше візуально. _Зроблено в гілці `feat/kolo-core`: структура `core/` + `features/`, тести, тема, налаштування, шапка й дії з Core; перевірено на емуляторі, бекап-файли й поширення чекають перевірки на телефоні._
-5. **`kolo_notifications`** (Journi + Bloody), **`kolo_share`** (Bloody + Pedali + Journi).
+5. **`kolo_notifications`** (Journi + Bloody), **`kolo_share`** (усі три), **`kolo_backup`** (Bloody + Journi).
 6. **Daili** будується вже на Core. Його `DESIGN.md` — добра основа для спільного дизайн-документа.
 7. **CI**: один reusable workflow релізу замість трьох копій.
 
@@ -129,11 +139,12 @@ dependencies:
 
 - `kolo-core` публічний, GPL v3. Усе в екосистемі поки open source.
 - Bloody і Journi переходять на Riverpod 3 окремими комітами до міграції на Core.
-- Чотири пакети, один спільний тег версії.
+- П'ять пакетів, один спільний тег версії.
 - Спільний вигляд — за Journi/Daili: плоскі тональні картки без тіней; акцент і фірмові
   елементи в кожного свої.
 - Анімований splash прибираємо.
 - Один формат збереженої теми, без міграцій.
+- Користувачів ще немає: коду сумісності для старих бекапів і запланованих сповіщень не пишемо.
 - Нейтральні поверхні спільні для всіх застосунків; від seed залежить лише акцент.
 - Вибір мови без змін, без «Як у системі».
 - Спільні рядки чотирма мовами: en, uk, es, fr.
