@@ -12,9 +12,7 @@ class KoloPageDots extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    final duration = MediaQuery.disableAnimationsOf(context)
-        ? Duration.zero
-        : const Duration(milliseconds: 300);
+    final duration = koloDuration(context, const Duration(milliseconds: 300));
 
     return Semantics(
       label: '${index + 1} / $count',

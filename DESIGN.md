@@ -159,7 +159,7 @@ Material widgets are already themed. Use them directly; do not wrap them.
 3. Colors from `colorScheme`, `koloColors` or the app's extension; spacing from `KoloSpace`; corners from the Shapes table.
 4. If it is pressed or counted, it is round.
 5. Flat, system font, rounded Material icons.
-6. 48dp targets, a semantics label, light and dark, 2x text, instant when `MediaQuery.disableAnimationsOf` is true.
+6. 48dp targets, a semantics label, light and dark, 2x text, instant when `MediaQuery.disableAnimationsOf` is true (`koloDuration`).
 
 ## Do's and Don'ts
 

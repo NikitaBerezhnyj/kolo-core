@@ -21,6 +21,10 @@ abstract final class KoloRadius {
 /// Keeps columns and changing values from shifting.
 const koloTabularFigures = [FontFeature.tabularFigures()];
 
+/// [duration], or none when the system asks for no animations.
+Duration koloDuration(BuildContext context, Duration duration) =>
+    MediaQuery.disableAnimationsOf(context) ? Duration.zero : duration;
+
 const koloMaxContentWidth = 600.0;
 
 /// The side margin that centres a [koloMaxContentWidth] column in [width].
