@@ -44,6 +44,12 @@ void main() {
     expect(answers, [true, false]);
   });
 
+  testWidgets('page dots say which page is open', (tester) async {
+    await tester.pumpWidget(host(const KoloPageDots(count: 3, index: 1)));
+    expect(find.bySemanticsLabel('2 / 3'), findsOneWidget);
+    expect(find.byType(AnimatedContainer), findsNWidgets(3));
+  });
+
   testWidgets('error state retries, in the chosen language', (tester) async {
     var retries = 0;
     await tester.pumpWidget(

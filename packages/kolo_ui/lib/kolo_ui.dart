@@ -5,6 +5,7 @@ export 'src/widgets/app_bar.dart';
 export 'src/widgets/bottom_action.dart';
 export 'src/widgets/confirm_dialog.dart';
 export 'src/widgets/mark.dart';
+export 'src/widgets/page_dots.dart';
 export 'src/widgets/section.dart';
 export 'src/widgets/skeleton.dart';
 export 'src/widgets/states.dart';
