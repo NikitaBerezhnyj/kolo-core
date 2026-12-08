@@ -1,6 +1,6 @@
 name: kolo_ui
 description: Theme, tokens, base widgets and shared strings of the Kolo apps.
-version: 0.2.0
+version: 0.2.1
 publish_to: none
 resolution: workspace
 environment:

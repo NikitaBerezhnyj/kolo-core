@@ -17,7 +17,7 @@ dependencies:
     git:
       url: https://github.com/NikitaBerezhnyj/kolo-core.git
       path: packages/kolo_app
-      ref: v0.2.0
+      ref: v0.2.1
 ```
 
 ```dart
