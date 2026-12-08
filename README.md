@@ -7,6 +7,8 @@ Shared Flutter packages of the Kolo apps (Bloody, Journi, Pedali, Daili).
 | `packages/kolo_ui`  | theme, tokens, base widgets, shared strings    |
 | `packages/kolo_app` | startup, theme mode, language, settings screen |
 | `packages/kolo_notifications` | scheduled local notifications |
+| `packages/kolo_share` | sharing files and card images |
+| `packages/kolo_backup` | backup files |
 
 The look and the rules for building on it are in [DESIGN.md](DESIGN.md).
 
@@ -62,6 +64,13 @@ The package cannot provide these, so the app does:
 - core library desugaring in the Gradle build;
 - `@drawable/ic_notification`.
 
+## Sharing and backups
+
+Add `kolo_share` or `kolo_backup` the same way as `kolo_app`, with the matching `path` and the same `ref`.
+
+- `koloShareFile` and `KoloShareCardScreen` come from `kolo_share`.
+- `KoloBackup` from `kolo_backup` writes, shares and picks the backup file. The app decides what goes into it and whether restoring replaces or merges.
+
 ## App layout
 
 Every Kolo app is laid out the same way. Create a folder when it gets its first file.
@@ -94,7 +103,7 @@ test/
 ```sh
 flutter pub get
 flutter analyze
-flutter test packages/kolo_ui/test packages/kolo_app/test packages/kolo_notifications/test
+flutter test packages/kolo_ui/test packages/kolo_app/test packages/kolo_notifications/test packages/kolo_share/test packages/kolo_backup/test
 cd example
 flutter run
 flutter test test/preview_test.dart --update-goldens --run-skipped   # refresh docs/*.png

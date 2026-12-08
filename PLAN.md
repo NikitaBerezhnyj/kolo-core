@@ -94,8 +94,8 @@ Flutter збирає кожен плагін із залежностей, і п�
 
 `kolo_share` (Bloody, Journi, Pedali):
 
-- `captureAndShare(boundaryKey)` і `ShareCardScreen(card)` — з Pedali (краща реалізація, ніж offstage overlay у Bloody).
-- `shareFile(name, bytes, mimeType)`.
+- `KoloShareCardScreen` — з Pedali (краща реалізація, ніж offstage overlay у Bloody); захоплення картинки сховане всередині.
+- `koloShareFile(name, bytes, mimeType)`.
 
 `kolo_backup` (Bloody, Journi; Daili — третій):
 

@@ -147,6 +147,7 @@ Material widgets are already themed. Use them directly; do not wrap them.
 | An `AsyncValue` | `KoloAsyncView` |
 | Confirming something | `showKoloConfirm` |
 | Settings | `KoloSettingsScreen(sections: [...])` |
+| Sharing a card as an image | `KoloShareCardScreen` from `kolo_share` |
 | Brief feedback | `SnackBar` |
 | Icons | `Icons.*_rounded` only |
 

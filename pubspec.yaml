@@ -6,4 +6,6 @@ workspace:
   - packages/kolo_ui
   - packages/kolo_app
   - packages/kolo_notifications
+  - packages/kolo_share
+  - packages/kolo_backup
   - example

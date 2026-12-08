@@ -1,0 +1,17 @@
+name: kolo_backup
+description: Backup files of the Kolo apps.
+version: 0.3.0
+publish_to: none
+resolution: workspace
+environment:
+  sdk: ^3.10.4
+dependencies:
+  flutter:
+    sdk: flutter
+  file_picker: ^13.5.0
+  kolo_share:
+    path: ../kolo_share
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
