@@ -51,6 +51,13 @@ void main() {
     expect(containerFor(prefs).read(localeProvider), const Locale('en'));
   });
 
+  test('reading the language outside the app saves nothing', () async {
+    systemLanguage('fr');
+    final prefs = await prefsWith({});
+    expect(koloLanguageCode(prefs), 'fr');
+    expect(prefs.getString('locale'), isNull);
+  });
+
   testWidgets('settings fit a narrow phone at double text size', (
     tester,
   ) async {
