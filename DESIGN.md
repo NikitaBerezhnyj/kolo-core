@@ -111,7 +111,7 @@ Seeds: Bloody {colors.seed-bloody}, Journi {colors.seed-journi}, Pedali {colors.
 
 ## Layout
 
-Single column, portrait. Screens pad 16dp; groups are 16dp apart, sections inside a card are parted by hairlines inset 16dp. Spacing is `KoloSpace` (4, 8, 16, 24, 32). On wide screens content stays within 600dp (`koloGutter`). Touch targets are at least 48dp. Layouts hold at 2x text size: text wraps, single words shrink, nothing is clipped.
+Single column, portrait. Screens pad 16dp; groups are 16dp apart, sections inside a card are parted by hairlines inset 16dp. Spacing is `KoloSpace` (4, 8, 16, 24, 32). On wide screens content stays within 600dp (`koloSidePadding` for the side padding of screen content). Touch targets are at least 48dp. Layouts hold at 2x text size: text wraps, single words shrink, nothing is clipped.
 
 ## Elevation & Depth
 
@@ -134,14 +134,17 @@ Material widgets are already themed. Use them directly; do not wrap them.
 
 | Need | Use |
 | --- | --- |
-| Screen header | `KoloAppBar` (home passes the app's `mark`) |
+| Screen header | `KoloAppBar` (home passes the app's `mark`; `content` holds a search field) |
 | The screen's main action | `KoloBottomAction` in `bottomNavigationBar` |
 | Other actions | `FilledButton.tonal`, `OutlinedButton`, `TextButton`. No `ElevatedButton` |
 | Grouped rows | `KoloSection` with `ListTile`, `SwitchListTile` |
 | Free-form block | `Card` |
-| Icon badge, achievement, done day | `KoloMark` (`filled` when earned or done) |
+| Icon badge, done day | `KoloMark` (`filled` when earned or done) |
+| Achievements | `KoloAchievementSection`, `KoloAchievementUnlockScreen` |
+| Pager position | `KoloPageDots` |
 | Nothing to show / failed | `KoloEmptyState`, `KoloErrorState` |
-| Loading | `KoloSkeleton` in the shape of the content |
+| Loading | `KoloSkeleton` in the shape of the content; `KoloListSkeleton` for a list of cards |
+| An `AsyncValue` | `KoloAsyncView` |
 | Confirming something | `showKoloConfirm` |
 | Settings | `KoloSettingsScreen(sections: [...])` |
 | Brief feedback | `SnackBar` |

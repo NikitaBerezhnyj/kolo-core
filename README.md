@@ -17,7 +17,7 @@ dependencies:
     git:
       url: https://github.com/NikitaBerezhnyj/kolo-core.git
       path: packages/kolo_app
-      ref: v0.1.0
+      ref: v0.2.0
 ```
 
 ```dart
@@ -37,6 +37,8 @@ class MyApp extends StatelessWidget {
 ```
 
 `package:kolo_app/kolo_app.dart` also exports `kolo_ui`.
+
+Outside the widget tree, such as in a background callback, `koloLanguageCode(prefs)` gives the app's language.
 
 To work on Core and an app together, add `pubspec_overrides.yaml` to the app (do not commit it):
 
