@@ -50,6 +50,14 @@ void main() {
     expect(find.byType(AnimatedContainer), findsNWidgets(3));
   });
 
+  testWidgets('the header takes a field instead of a title', (tester) async {
+    await tester.pumpWidget(
+      host(const Scaffold(appBar: KoloAppBar(content: TextField()))),
+    );
+    await tester.enterText(find.byType(TextField), 'rain');
+    expect(find.text('rain'), findsOneWidget);
+  });
+
   testWidgets('error state retries, in the chosen language', (tester) async {
     var retries = 0;
     await tester.pumpWidget(
