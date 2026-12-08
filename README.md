@@ -2,9 +2,9 @@
 
 Shared Flutter packages of the Kolo apps (Bloody, Journi, Pedali, Daili).
 
-| Package | Holds |
-| --- | --- |
-| `packages/kolo_ui` | theme, tokens, base widgets, shared strings |
+| Package             | Holds                                          |
+| ------------------- | ---------------------------------------------- |
+| `packages/kolo_ui`  | theme, tokens, base widgets, shared strings    |
 | `packages/kolo_app` | startup, theme mode, language, settings screen |
 
 The look and the rules for building on it are in [DESIGN.md](DESIGN.md).
@@ -59,6 +59,9 @@ flutter run
 flutter test test/preview_test.dart --update-goldens --run-skipped   # refresh docs/*.png
 ```
 
-## License
+## License & Community Guidelines
 
-GPL v3.
+- [GNU GPL v3 License](LICENSE) — project license.
+- [Code of Conduct](CODE_OF_CONDUCT.md) — expected behavior for contributors.
+- [Contributing Guide](CONTRIBUTING.md) — how to help the project.
+- [Security Policy](SECURITY.md) — reporting security issues.
