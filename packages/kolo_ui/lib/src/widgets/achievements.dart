@@ -104,7 +104,9 @@ class _Medal extends StatelessWidget {
     );
     if (badge == null) return mark;
 
-    final height = size * 0.35;
+    // Grows with the text setting only as far as the icon stays visible.
+    final scaler = MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.5);
+    final height = scaler.scale(size * 0.35);
     return Stack(
       clipBehavior: Clip.none,
       children: [
@@ -125,15 +127,13 @@ class _Medal extends StatelessWidget {
                 ),
               ),
             ),
-            // The pill has a fixed place on the circle, so it ignores text
-            // scaling; the details repeat the number in words.
             child: Center(
               widthFactor: 1,
               child: Text(
                 badge,
-                textScaler: TextScaler.noScaling,
+                textScaler: scaler,
                 style: theme.textTheme.labelLarge?.copyWith(
-                  fontSize: height * 0.5,
+                  fontSize: size * 0.175,
                   height: 1,
                   color: achieved ? cs.onPrimaryContainer : cs.surface,
                 ),
