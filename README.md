@@ -6,6 +6,7 @@ Shared Flutter packages of the Kolo apps (Bloody, Journi, Pedali, Daili).
 | ------------------- | ---------------------------------------------- |
 | `packages/kolo_ui`  | theme, tokens, base widgets, shared strings    |
 | `packages/kolo_app` | startup, theme mode, language, settings screen |
+| `packages/kolo_notifications` | scheduled local notifications |
 
 The look and the rules for building on it are in [DESIGN.md](DESIGN.md).
 
@@ -50,6 +51,17 @@ dependency_overrides:
     path: ../Core/packages/kolo_ui
 ```
 
+## Notifications
+
+Add `kolo_notifications` the same way as `kolo_app`, with `path: packages/kolo_notifications` and the same `ref`.
+
+The package cannot provide these, so the app does:
+
+- `POST_NOTIFICATIONS` and `RECEIVE_BOOT_COMPLETED` in the Android manifest;
+- the `ScheduledNotificationReceiver` and `ScheduledNotificationBootReceiver` receivers of `flutter_local_notifications`;
+- core library desugaring in the Gradle build;
+- `@drawable/ic_notification`.
+
 ## App layout
 
 Every Kolo app is laid out the same way. Create a folder when it gets its first file.
@@ -82,7 +94,7 @@ test/
 ```sh
 flutter pub get
 flutter analyze
-flutter test packages/kolo_ui/test packages/kolo_app/test
+flutter test packages/kolo_ui/test packages/kolo_app/test packages/kolo_notifications/test
 cd example
 flutter run
 flutter test test/preview_test.dart --update-goldens --run-skipped   # refresh docs/*.png

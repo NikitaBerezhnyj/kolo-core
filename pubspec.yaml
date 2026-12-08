@@ -5,4 +5,5 @@ environment:
 workspace:
   - packages/kolo_ui
   - packages/kolo_app
+  - packages/kolo_notifications
   - example
