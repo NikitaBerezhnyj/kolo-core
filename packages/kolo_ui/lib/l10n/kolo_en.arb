@@ -10,5 +10,8 @@
   "delete": "Delete",
   "retry": "Try again",
   "share": "Share",
-  "errorTitle": "Something went wrong"
+  "errorTitle": "Something went wrong",
+  "achievementUnlocked": "New achievement",
+  "achievementCompleted": "Completed",
+  "viewAllAchievements": "All achievements"
 }

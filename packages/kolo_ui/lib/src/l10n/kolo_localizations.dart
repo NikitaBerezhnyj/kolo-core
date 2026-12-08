@@ -167,6 +167,24 @@ abstract class KoloLocalizations {
   /// In en, this message translates to:
   /// **'Something went wrong'**
   String get errorTitle;
+
+  /// No description provided for @achievementUnlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'New achievement'**
+  String get achievementUnlocked;
+
+  /// No description provided for @achievementCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get achievementCompleted;
+
+  /// No description provided for @viewAllAchievements.
+  ///
+  /// In en, this message translates to:
+  /// **'All achievements'**
+  String get viewAllAchievements;
 }
 
 class _KoloLocalizationsDelegate

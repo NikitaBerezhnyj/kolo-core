@@ -1,6 +1,7 @@
 export 'src/l10n/kolo_localizations.dart';
 export 'src/theme.dart';
 export 'src/tokens.dart';
+export 'src/widgets/achievements.dart';
 export 'src/widgets/app_bar.dart';
 export 'src/widgets/bottom_action.dart';
 export 'src/widgets/confirm_dialog.dart';

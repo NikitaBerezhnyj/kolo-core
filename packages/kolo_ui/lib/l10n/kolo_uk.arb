@@ -10,5 +10,8 @@
   "delete": "Видалити",
   "retry": "Спробувати ще",
   "share": "Поділитися",
-  "errorTitle": "Щось пішло не так"
+  "errorTitle": "Щось пішло не так",
+  "achievementUnlocked": "Нове досягнення",
+  "achievementCompleted": "Виконано",
+  "viewAllAchievements": "Усі досягнення"
 }

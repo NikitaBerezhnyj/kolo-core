@@ -40,4 +40,13 @@ class KoloLocalizationsFr extends KoloLocalizations {
 
   @override
   String get errorTitle => 'Une erreur est survenue';
+
+  @override
+  String get achievementUnlocked => 'Nouveau succès';
+
+  @override
+  String get achievementCompleted => 'Accompli';
+
+  @override
+  String get viewAllAchievements => 'Tous les succès';
 }

@@ -40,4 +40,13 @@ class KoloLocalizationsEs extends KoloLocalizations {
 
   @override
   String get errorTitle => 'Algo salió mal';
+
+  @override
+  String get achievementUnlocked => 'Nuevo logro';
+
+  @override
+  String get achievementCompleted => 'Completado';
+
+  @override
+  String get viewAllAchievements => 'Todos los logros';
 }

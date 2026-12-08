@@ -40,4 +40,13 @@ class KoloLocalizationsUk extends KoloLocalizations {
 
   @override
   String get errorTitle => 'Щось пішло не так';
+
+  @override
+  String get achievementUnlocked => 'Нове досягнення';
+
+  @override
+  String get achievementCompleted => 'Виконано';
+
+  @override
+  String get viewAllAchievements => 'Усі досягнення';
 }

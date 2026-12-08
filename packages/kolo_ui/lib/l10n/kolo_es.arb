@@ -10,5 +10,8 @@
   "delete": "Eliminar",
   "retry": "Reintentar",
   "share": "Compartir",
-  "errorTitle": "Algo salió mal"
+  "errorTitle": "Algo salió mal",
+  "achievementUnlocked": "Nuevo logro",
+  "achievementCompleted": "Completado",
+  "viewAllAchievements": "Todos los logros"
 }
