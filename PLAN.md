@@ -1,6 +1,6 @@
 # Kolo Core — план винесення спільного
 
-Статус: ключові рішення прийняті (розділ «Рішення»), кроки 0–4 зроблені (0 чекає перевірки на телефоні).
+Статус: ключові рішення прийняті (розділ «Рішення»), кроки 0–5 зроблені (0 чекає перевірки на телефоні).
 
 ## Правило
 
@@ -14,24 +14,21 @@
 
 ## Що є зараз
 
-| Концепція               | Bloody   | Journi                    | Pedali                         |
-| ----------------------- | -------- | ------------------------- | ------------------------------ |
-| Riverpod                | 2.6      | 2.6                       | 3.4                            |
-| Сховище                 | sqflite  | sqflite                   | drift                          |
-| Тема: system/light/dark | так      | так                       | так                            |
-| Мова: en/uk/es/fr       | так      | так                       | так                            |
-| Екран налаштувань       | dropdown | картки (найзріліший)      | dropdown                       |
-| AppHeader               | так      | так                       | так                            |
-| Splash                  | так      | ні                        | так (копія Bloody)             |
-| Empty / error / loading | різнобій | `LoadError`, skeleton     | `EmptyState`, `AsyncValueView` |
-| Діалог підтвердження    | inline   | —                         | `showConfirmDialog`            |
-| Нагадування             | так      | так                       | ні                             |
-| Бекап / імпорт          | JSON     | JSON з `format`+`version` | ні                             |
-| Шеринг картинки         | так      | ні                        | так                            |
-| Досягнення              | так      | ні                        | так                            |
-| PIN-замок               | ні       | так                       | ні                             |
-| Home widget             | так      | ні                        | ні                             |
-| CI release              | так      | так                       | так                            |
+«Core» — береться з пакетів, «свій» — реалізований у застосунку.
+
+| Концепція                   | Bloody       | Journi  | Pedali       |
+| --------------------------- | ------------ | ------- | ------------ |
+| Riverpod                    | 3            | 3       | 3            |
+| Сховище                     | sqflite      | sqflite | drift        |
+| Тема, мова, налаштування    | Core         | Core    | Core         |
+| Шапка, стани, підтвердження | Core         | Core    | Core         |
+| Нагадування                 | Core         | Core    | немає        |
+| Бекап / імпорт              | Core         | Core    | немає        |
+| Шеринг картинки             | Core         | немає   | Core         |
+| Досягнення                  | Core: вигляд | немає   | Core: вигляд |
+| PIN-замок                   | немає        | свій    | немає        |
+| Home widget                 | свій         | немає   | немає        |
+| CI release                  | свій         | свій    | свій         |
 
 ## Структура репозиторію
 
@@ -58,11 +55,12 @@ dependencies:
     git:
       url: https://github.com/NikitaBerezhnyj/kolo-core.git
       path: packages/kolo_app
-      ref: v0.1.0
+      ref: v0.3.1
 ```
 
 Для локальної розробки — `pubspec_overrides.yaml` з `path: ../../Core/packages/...` (у `.gitignore`).
 `ref` завжди тег: зміна в Core не ламає застосунок, доки ти сам не піднімеш версію.
+Застосунок перелічує лише верхній пакет: `kolo_app` уже експортує `kolo_ui`, а `kolo_backup` — `kolo_share`.
 Один спільний тег на весь репозиторій.
 
 ## kolo_ui і kolo_app
@@ -77,15 +75,11 @@ dependencies:
 
 ## kolo_notifications
 
-Спільне в Bloody і Journi майже дослівно: ініціалізація timezone (включно з `Europe/Kiev`),
-ініціалізація плагіна, дозволи, `scheduleIfFuture`, cancel.
-
 Інтерфейс: `init(onTap)`, `permissionGranted()`, `requestPermission()`,
-`scheduleAt(id, title, body, when, channel, exact)`, `cancelAll()`.
+`schedule(id, title, body, when, channel, payload)`, `hasPending()`, `cancelAll()`.
+Минулий час пропускається, доставка неточна: точні будильники потребують дозволу, якого Android 14+ не дає сам.
 
-У застосунку лишається: що, коли і з яким текстом (`donation cooldown`, `streak`).
-Тексти `NotificationStrings` в обох застосунках можна замінити на ARB через
-`lookupAppLocalizations(locale)` — це зміна застосунків, не Core.
+У застосунку лишається: що, коли і з яким текстом (з ARB через `lookupAppLocalizations`).
 
 ## kolo_share і kolo_backup
 
@@ -95,7 +89,7 @@ Flutter збирає кожен плагін із залежностей, і п�
 `kolo_share` (Bloody, Journi, Pedali):
 
 - `KoloShareCardScreen` — з Pedali (краща реалізація, ніж offstage overlay у Bloody); захоплення картинки сховане всередині.
-- `koloShareFile(name, bytes, mimeType)`.
+- `koloShareFile(name, bytes, mimeType)` — його ж використовує експорт у Markdown і текст у Journi.
 
 `kolo_backup` (Bloody, Journi; Daili — третій):
 
@@ -126,8 +120,8 @@ Flutter збирає кожен плагін із залежностей, і п�
 1. **`kolo-core`**: `kolo_ui`, `kolo_app`, галерея, тести, CI. _Зроблено, `v0.1.0` опублікований._
 2. **Pedali — перший споживач**: тема, шапка, стани, діалог, налаштування з Core; прибрати splash. _Зроблено в гілці `feat/kolo-core`, перевірено на емуляторі; GPS чекає перевірки на телефоні. Реліз на GitHub для Core не потрібен: застосунки тягнуть git-тег._
 3. **Journi**: тема, налаштування, шапка, стани, головна дія з Core. _Зроблено в гілці `feat/kolo-core`, перевірено на емуляторі._
-4. **Bloody** (з прибиранням splash). Змінюється найбільше візуально. _Зроблено в гілці `feat/kolo-core`: структура `core/` + `features/`, тести, тема, налаштування, шапка й дії з Core; перевірено на емуляторі, бекап-файли й поширення чекають перевірки на телефоні._
-5. **`kolo_notifications`** (Journi + Bloody), **`kolo_share`** (усі три), **`kolo_backup`** (Bloody + Journi).
+4. **Bloody** (з прибиранням splash). Змінюється найбільше візуально. _Зроблено в гілці `feat/kolo-core`: структура `core/` + `features/`, тести, тема, налаштування, шапка й дії з Core; перевірено на емуляторі._
+5. **`kolo_notifications`** (Journi + Bloody), **`kolo_share`** (Bloody, Pedali; файли — ще й Journi), **`kolo_backup`** (Bloody + Journi). _Зроблено, перевірено на емуляторі; `v0.3.1` чекає публікації._
 6. **Daili** будується вже на Core. Його `DESIGN.md` — добра основа для спільного дизайн-документа.
 7. **CI**: один reusable workflow релізу замість трьох копій.
 
