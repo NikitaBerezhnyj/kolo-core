@@ -50,6 +50,33 @@ dependency_overrides:
     path: ../Core/packages/kolo_ui
 ```
 
+## App layout
+
+Every Kolo app is laid out the same way. Create a folder when it gets its first file.
+
+```
+lib/
+  main.dart          startup only
+  app/               the app widget (`seed`, `icon`), theme extensions, startup routing
+  core/              what several features use and no feature owns, by topic:
+                     constants/, db/, providers/, utils/, widgets/, ...
+  features/<name>/
+    data/            I/O: repositories and platform adapters
+    domain/          models and rules
+    providers/       Riverpod providers and notifiers
+    screens/         whole screens
+    widgets/         parts of screens
+  l10n/
+test/
+  features/<name>/   mirrors lib/
+  helpers/           shared fakes and fixtures
+```
+
+- A repository gets the database from a provider.
+- The start screen belongs to the feature it shows (Pedali: `features/rides`). `features/home` is for a start screen that combines several features.
+- Helpers that turn dates, times and durations into text live in `core/utils/format.dart`.
+- Nothing imports `main.dart`.
+
 ## Develop
 
 ```sh
