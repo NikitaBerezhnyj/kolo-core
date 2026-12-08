@@ -63,6 +63,11 @@ void main() {
       host(const SizedBox(height: 100, child: KoloListSkeleton())),
     );
     expect(tester.takeException(), isNull);
+
+    await tester.pumpWidget(
+      host(ListView(children: const [KoloListSkeleton()])),
+    );
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('error state retries, in the chosen language', (tester) async {

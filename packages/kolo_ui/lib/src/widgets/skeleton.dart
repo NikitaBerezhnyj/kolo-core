@@ -66,20 +66,23 @@ class KoloListSkeleton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final side = koloSidePadding(MediaQuery.sizeOf(context).width);
-    return ListView(
+    // Fits a short box and, unlike a ListView, an unbounded one.
+    return SingleChildScrollView(
       physics: const NeverScrollableScrollPhysics(),
       padding: EdgeInsets.symmetric(horizontal: side, vertical: KoloSpace.md),
-      children: [
-        for (var i = 0; i < 4; i++)
-          const Padding(
-            padding: EdgeInsets.only(bottom: KoloSpace.sm),
-            child: KoloSkeleton(
-              width: double.infinity,
-              height: 72,
-              borderRadius: KoloRadius.container,
+      child: Column(
+        children: [
+          for (var i = 0; i < 4; i++)
+            const Padding(
+              padding: EdgeInsets.only(bottom: KoloSpace.sm),
+              child: KoloSkeleton(
+                width: double.infinity,
+                height: 72,
+                borderRadius: KoloRadius.container,
+              ),
             ),
-          ),
-      ],
+        ],
+      ),
     );
   }
 }
