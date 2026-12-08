@@ -1,0 +1,14 @@
+{
+  "@@locale": "en",
+  "settingsTitle": "Settings",
+  "languageLabel": "Language",
+  "themeLabel": "Theme",
+  "themeSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "retry": "Try again",
+  "share": "Share",
+  "errorTitle": "Something went wrong"
+}

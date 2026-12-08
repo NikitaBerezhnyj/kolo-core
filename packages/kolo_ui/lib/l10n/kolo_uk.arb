@@ -1,0 +1,14 @@
+{
+  "@@locale": "uk",
+  "settingsTitle": "Налаштування",
+  "languageLabel": "Мова",
+  "themeLabel": "Тема",
+  "themeSystem": "Системна",
+  "themeLight": "Світла",
+  "themeDark": "Темна",
+  "cancel": "Скасувати",
+  "delete": "Видалити",
+  "retry": "Спробувати ще",
+  "share": "Поділитися",
+  "errorTitle": "Щось пішло не так"
+}

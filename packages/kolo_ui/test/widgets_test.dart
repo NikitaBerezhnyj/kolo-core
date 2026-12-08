@@ -1,0 +1,55 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:kolo_ui/kolo_ui.dart';
+
+Widget host(Widget child, {String language = 'en'}) => MaterialApp(
+  theme: koloTheme(seed: Colors.indigo, brightness: Brightness.light),
+  locale: Locale(language),
+  supportedLocales: KoloLocalizations.supportedLocales,
+  localizationsDelegates: const [
+    KoloLocalizations.delegate,
+    ...GlobalMaterialLocalizations.delegates,
+  ],
+  home: Scaffold(body: child),
+);
+
+void main() {
+  testWidgets('confirm is true only for the confirm button', (tester) async {
+    final answers = <bool>[];
+    await tester.pumpWidget(
+      host(
+        Builder(
+          builder: (context) => TextButton(
+            onPressed: () async => answers.add(
+              await showKoloConfirm(
+                context,
+                title: 'Sure?',
+                confirmLabel: 'Yes',
+              ),
+            ),
+            child: const Text('ask'),
+          ),
+        ),
+      ),
+    );
+
+    for (final button in ['Yes', 'Cancel']) {
+      await tester.tap(find.text('ask'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(button));
+      await tester.pumpAndSettle();
+    }
+
+    expect(answers, [true, false]);
+  });
+
+  testWidgets('error state retries, in the chosen language', (tester) async {
+    var retries = 0;
+    await tester.pumpWidget(
+      host(KoloErrorState(onRetry: () => retries++), language: 'uk'),
+    );
+    await tester.tap(find.text('Спробувати ще'));
+    expect(retries, 1);
+  });
+}

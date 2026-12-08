@@ -1,0 +1,22 @@
+name: kolo_gallery
+description: Every Kolo component in every app's color.
+version: 1.0.0+1
+publish_to: none
+resolution: workspace
+environment:
+  sdk: ^3.10.4
+dependencies:
+  flutter:
+    sdk: flutter
+  kolo_app:
+    path: ../packages/kolo_app
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  flutter_riverpod: ^3.5.0
+  shared_preferences: ^2.5.5
+  flutter_lints: ^6.0.0
+flutter:
+  uses-material-design: true

@@ -1,0 +1,14 @@
+{
+  "@@locale": "fr",
+  "settingsTitle": "Paramètres",
+  "languageLabel": "Langue",
+  "themeLabel": "Thème",
+  "themeSystem": "Système",
+  "themeLight": "Clair",
+  "themeDark": "Sombre",
+  "cancel": "Annuler",
+  "delete": "Supprimer",
+  "retry": "Réessayer",
+  "share": "Partager",
+  "errorTitle": "Une erreur est survenue"
+}
