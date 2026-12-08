@@ -113,8 +113,8 @@ dependencies:
 
 0. **Вирівняти застосунки.** _Зроблено; чекає перевірки на телефоні._ Bloody і Journi на Riverpod 3; однакові версії `share_plus`,
    `file_picker`, `permission_handler`, `intl`, `flutter_lints`; один Flutter SDK у CI.
-1. **`kolo-core`**: `kolo_ui`, `kolo_app`, галерея, тести, CI. _Зроблено; лишилось запушити `main` і тег `v0.1.0`._
-2. **Pedali — перший споживач**: тема, шапка, стани, діалог, налаштування з Core; прибрати splash.
+1. **`kolo-core`**: `kolo_ui`, `kolo_app`, галерея, тести, CI. _Зроблено, `v0.1.0` опублікований._
+2. **Pedali — перший споживач**: тема, шапка, стани, діалог, налаштування з Core; прибрати splash. _Зроблено в гілці `feat/kolo-core`, перевірено на емуляторі; GPS чекає перевірки на телефоні. Реліз на GitHub для Core не потрібен: застосунки тягнуть git-тег._
 3. **Journi.**
 4. **Bloody** (з прибиранням splash). Змінюється найбільше візуально.
 5. **`kolo_notifications`** (Journi + Bloody), **`kolo_share`** (Bloody + Pedali + Journi).
