@@ -143,7 +143,7 @@ Material widgets are already themed. Use them directly; do not wrap them.
 | Achievements | `KoloAchievementSection`, `KoloAchievementUnlockScreen`; levels of one icon differ by `badge` |
 | Pager position | `KoloPageDots` |
 | Nothing to show / failed | `KoloEmptyState`, `KoloErrorState` |
-| Loading | `KoloSkeleton` in the shape of the content; `KoloListSkeleton` for a list of cards |
+| Loading | `KoloAsyncView` with its `KoloListSkeleton`. A screen never shows a value before it has loaded. A custom `KoloSkeleton` only where a wrong placeholder would mislead or the layout would jump: one block per region, not a copy of the layout |
 | An `AsyncValue` | `KoloAsyncView` |
 | Confirming something | `showKoloConfirm` |
 | Settings | `KoloSettingsScreen(sections: [...])`: theme and language first, then the app's own sections |
