@@ -1,0 +1,39 @@
+name: Website publish
+
+on:
+  workflow_call:
+    inputs:
+      website-dir:
+        type: string
+        default: website
+      node-version:
+        type: string
+        default: "20"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ inputs.node-version }}
+          cache: npm
+          cache-dependency-path: ${{ inputs.website-dir }}/package-lock.json
+      - run: npm ci
+        working-directory: ${{ inputs.website-dir }}
+      - run: npm run build
+        working-directory: ${{ inputs.website-dir }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ inputs.website-dir }}/_site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
