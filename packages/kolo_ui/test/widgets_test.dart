@@ -78,4 +78,28 @@ void main() {
     await tester.tap(find.text('Спробувати ще'));
     expect(retries, 1);
   });
+
+  testWidgets('offer card accepts or declines, and shows its extra', (
+    tester,
+  ) async {
+    final taps = <String>[];
+    await tester.pumpWidget(
+      host(
+        KoloOfferCard(
+          icon: Icons.lock_outline_rounded,
+          title: 'Lock',
+          body: 'Protect it',
+          acceptLabel: 'Set',
+          onAccept: () => taps.add('accept'),
+          declineLabel: 'Later',
+          onDecline: () => taps.add('decline'),
+          extra: const Text('chip'),
+        ),
+      ),
+    );
+    expect(find.text('chip'), findsOneWidget);
+    await tester.tap(find.text('Set'));
+    await tester.tap(find.text('Later'));
+    expect(taps, ['accept', 'decline']);
+  });
 }

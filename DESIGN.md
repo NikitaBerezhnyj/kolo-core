@@ -142,6 +142,7 @@ Material widgets are already themed. Use them directly; do not wrap them.
 | Icon badge, done day | `KoloMark` (`filled` when earned or done) |
 | Achievements | `KoloAchievementSection`, `KoloAchievementUnlockScreen`; levels of one icon differ by `badge` |
 | Pager position | `KoloPageDots` |
+| An optional suggestion on home | `KoloOfferCard`: one at a time, the decline is remembered |
 | Nothing to show / failed | `KoloEmptyState`, `KoloErrorState` |
 | Loading | `KoloAsyncView` with its `KoloListSkeleton`. A screen never shows a value before it has loaded. A custom `KoloSkeleton` only where a wrong placeholder would mislead or the layout would jump: one block per region, not a copy of the layout |
 | An `AsyncValue` | `KoloAsyncView` |

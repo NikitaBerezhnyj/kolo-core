@@ -185,6 +185,15 @@ class GalleryScreen extends StatelessWidget {
               const KoloSkeleton(width: 96, height: 16),
             ],
           ),
+          KoloOfferCard(
+            icon: app.icon,
+            title: 'An optional suggestion',
+            body: 'Says what it is for; the buttons take it or put it aside.',
+            acceptLabel: 'Do it',
+            onAccept: () {},
+            declineLabel: 'Not now',
+            onDecline: () {},
+          ),
           KoloEmptyState(
             icon: app.icon,
             title: 'Nothing here yet',
