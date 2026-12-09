@@ -25,6 +25,11 @@ const koloTabularFigures = [FontFeature.tabularFigures()];
 Duration koloDuration(BuildContext context, Duration duration) =>
     MediaQuery.disableAnimationsOf(context) ? Duration.zero : duration;
 
+/// Material's window classes: a navigation rail replaces the bottom bar from
+/// [koloMediumWidth]; a screen may split into two panes from [koloExpandedWidth].
+const koloMediumWidth = 600.0;
+const koloExpandedWidth = 840.0;
+
 const koloMaxContentWidth = 600.0;
 
 /// The side margin that centres a [koloMaxContentWidth] column in [width].

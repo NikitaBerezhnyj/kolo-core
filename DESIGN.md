@@ -111,7 +111,7 @@ Seeds: Bloody {colors.seed-bloody}, Journi {colors.seed-journi}, Pedali {colors.
 
 ## Layout
 
-Single column, portrait. Screens pad 16dp; groups are 16dp apart, sections inside a card are parted by hairlines inset 16dp. Spacing is `KoloSpace` (4, 8, 16, 24, 32). On wide screens content stays within 600dp (`koloSidePadding` for the side padding of screen content). Touch targets are at least 48dp. Layouts hold at 2x text size: text wraps, single words shrink, nothing is clipped.
+Single column, portrait. Screens pad 16dp; groups are 16dp apart, sections inside a card are parted by hairlines inset 16dp. Spacing is `KoloSpace` (4, 8, 16, 24, 32). On wide screens content stays within 600dp (`koloSidePadding` for the side padding of screen content). A navigation rail replaces the bottom bar from `koloMediumWidth` (600dp); a screen may split into two panes from `koloExpandedWidth` (840dp). Phones are portrait only. Touch targets are at least 48dp. Layouts hold at 2x text size: text wraps, single words shrink, nothing is clipped.
 
 ## Elevation & Depth
 
