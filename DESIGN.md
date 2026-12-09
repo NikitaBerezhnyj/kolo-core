@@ -146,7 +146,7 @@ Material widgets are already themed. Use them directly; do not wrap them.
 | Loading | `KoloSkeleton` in the shape of the content; `KoloListSkeleton` for a list of cards |
 | An `AsyncValue` | `KoloAsyncView` |
 | Confirming something | `showKoloConfirm` |
-| Settings | `KoloSettingsScreen(sections: [...])` |
+| Settings | `KoloSettingsScreen(sections: [...])`: theme and language first, then the app's own sections |
 | Sharing a card as an image | `KoloShareCardScreen` from `kolo_share` |
 | Brief feedback | `SnackBar` |
 | Icons | `Icons.*_rounded` only |

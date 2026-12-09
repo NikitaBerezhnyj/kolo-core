@@ -4,7 +4,7 @@ import 'package:kolo_ui/kolo_ui.dart';
 
 import 'preferences.dart';
 
-/// Settings of every app: its own [sections] first, then theme and language.
+/// Settings of every app: theme and language first, then its own [sections].
 class KoloSettingsScreen extends ConsumerWidget {
   const KoloSettingsScreen({super.key, this.sections = const []});
 
@@ -27,10 +27,6 @@ class KoloSettingsScreen extends ConsumerWidget {
           KoloSpace.lg + MediaQuery.paddingOf(context).bottom,
         ),
         children: [
-          for (final section in sections) ...[
-            section,
-            const SizedBox(height: KoloSpace.md),
-          ],
           KoloSection(
             title: t.themeLabel,
             children: [
@@ -75,6 +71,10 @@ class KoloSettingsScreen extends ConsumerWidget {
                 ),
             ],
           ),
+          for (final section in sections) ...[
+            const SizedBox(height: KoloSpace.md),
+            section,
+          ],
         ],
       ),
     );
