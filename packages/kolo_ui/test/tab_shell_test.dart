@@ -46,4 +46,20 @@ void main() {
     expect(find.byType(NavigationRail), findsOneWidget);
     expect(find.byType(NavigationBar), findsNothing);
   });
+
+  testWidgets('a tab beside the rail sees only the width left for it', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(900, 600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(const MaterialApp(home: _Host()));
+
+    final rail = tester.getSize(find.byType(NavigationRail)).width;
+    expect(
+      MediaQuery.sizeOf(tester.element(find.text('first'))).width,
+      900 - rail,
+    );
+  });
 }

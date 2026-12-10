@@ -46,7 +46,22 @@ class KoloTabShell extends StatelessWidget {
                         ),
                     ],
                   ),
-                  Expanded(child: body),
+                  // Tabs size their side padding from MediaQuery, which would
+                  // otherwise still count the rail.
+                  Expanded(
+                    child: LayoutBuilder(
+                      builder: (context, constraints) {
+                        final media = MediaQuery.of(context);
+
+                        return MediaQuery(
+                          data: media.copyWith(
+                            size: Size(constraints.maxWidth, media.size.height),
+                          ),
+                          child: body,
+                        );
+                      },
+                    ),
+                  ),
                 ],
               )
             : body,
