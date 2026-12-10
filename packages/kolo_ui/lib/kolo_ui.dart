@@ -11,3 +11,4 @@ export 'src/widgets/page_dots.dart';
 export 'src/widgets/section.dart';
 export 'src/widgets/skeleton.dart';
 export 'src/widgets/states.dart';
+export 'src/widgets/tab_shell.dart';

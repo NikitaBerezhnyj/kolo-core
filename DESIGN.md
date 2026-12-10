@@ -136,6 +136,7 @@ Material widgets are already themed. Use them directly; do not wrap them.
 
 | Need | Use |
 | --- | --- |
+| Home with tabs | `KoloTabShell`: bar, or rail on wide screens; back goes to the first tab |
 | Screen header | `KoloAppBar` (home passes the app's `mark`; `content` holds a search field) |
 | The screen's main action | `KoloBottomAction` in `bottomNavigationBar` |
 | Other actions | `FilledButton.tonal`, `OutlinedButton`, `TextButton`. No `ElevatedButton` |
