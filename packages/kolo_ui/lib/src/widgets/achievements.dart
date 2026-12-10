@@ -240,7 +240,7 @@ class _Details extends StatelessWidget {
                   Navigator.pop(context);
                   onShare(achievement);
                 },
-                icon: const Icon(Icons.ios_share_rounded),
+                icon: Icon(Icons.adaptive.share_rounded),
                 label: Text(t.share),
               ),
             ] else if (progress != null) ...[
@@ -303,7 +303,7 @@ class _KoloAchievementUnlockScreenState
 
     return Scaffold(
       bottomNavigationBar: KoloBottomAction(
-        icon: Icons.ios_share_rounded,
+        icon: Icons.adaptive.share_rounded,
         label: t.share,
         onPressed: () => widget.onShare(widget.achievements[_index]),
         secondary: TextButton(

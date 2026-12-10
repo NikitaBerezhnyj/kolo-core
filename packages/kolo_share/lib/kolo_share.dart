@@ -93,7 +93,7 @@ class _KoloShareCardScreenState extends State<KoloShareCardScreen> {
   Widget build(BuildContext context) => Scaffold(
     appBar: KoloAppBar(title: widget.title),
     bottomNavigationBar: KoloBottomAction(
-      icon: Icons.ios_share_rounded,
+      icon: Icons.adaptive.share_rounded,
       label: KoloLocalizations.of(context).share,
       onPressed: _busy ? null : _share,
     ),
