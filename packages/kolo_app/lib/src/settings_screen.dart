@@ -154,7 +154,7 @@ class _ThemeOption extends StatelessWidget {
                   label,
                   maxLines: 1,
                   style: theme.textTheme.labelLarge?.copyWith(
-                    color: selected ? cs.primary : cs.onSurface,
+                    color: selected ? context.koloColors.accent : cs.onSurface,
                   ),
                 ),
               ),

@@ -6,27 +6,37 @@ import 'tokens.dart';
 class KoloColors extends ThemeExtension<KoloColors> {
   const KoloColors({
     required this.seed,
+    required this.accent,
     required this.success,
     required this.warning,
   });
 
   final Color seed;
+
+  /// The accent for text: `primary`, or darker where `primary` is only a fill.
+  final Color accent;
   final Color success;
   final Color warning;
 
   @override
-  KoloColors copyWith({Color? seed, Color? success, Color? warning}) =>
-      KoloColors(
-        seed: seed ?? this.seed,
-        success: success ?? this.success,
-        warning: warning ?? this.warning,
-      );
+  KoloColors copyWith({
+    Color? seed,
+    Color? accent,
+    Color? success,
+    Color? warning,
+  }) => KoloColors(
+    seed: seed ?? this.seed,
+    accent: accent ?? this.accent,
+    success: success ?? this.success,
+    warning: warning ?? this.warning,
+  );
 
   @override
   KoloColors lerp(KoloColors? other, double t) => other == null
       ? this
       : KoloColors(
           seed: Color.lerp(seed, other.seed, t)!,
+          accent: Color.lerp(accent, other.accent, t)!,
           success: Color.lerp(success, other.success, t)!,
           warning: Color.lerp(warning, other.warning, t)!,
         );
@@ -55,6 +65,13 @@ ThemeData koloTheme({
       : base.copyWith(extensions: [...base.extensions.values, ...extensions]);
 }
 
+/// Orange and amber darkened to hold white text turn brown, so such a seed
+/// fills as itself.
+bool _isWarm(Color seed) {
+  final hue = HSLColor.fromColor(seed).hue;
+  return hue >= 15 && hue <= 60;
+}
+
 /// The accent is the seed's; everything it sits on is the same in every app.
 ColorScheme _scheme(Color seed, Brightness brightness) {
   // Fidelity keeps the brand's saturation in the accent, but makes containers
@@ -69,6 +86,8 @@ ColorScheme _scheme(Color seed, Brightness brightness) {
   Color neutral(int onLight, int onDark) => Color(light ? onLight : onDark);
 
   return accent.copyWith(
+    primary: _isWarm(seed) ? seed : null,
+    onPrimary: _isWarm(seed) ? Colors.white : null,
     primaryContainer: calm.primaryContainer,
     onPrimaryContainer: calm.onPrimaryContainer,
     secondaryContainer: calm.secondaryContainer,
@@ -94,6 +113,10 @@ ThemeData _build(Color seed, Brightness brightness) {
   final light = brightness == Brightness.light;
   final ground = cs.surface;
   final card = cs.surfaceContainerHigh;
+
+  final accent = _isWarm(seed) && light
+      ? Color.lerp(seed, Colors.black, 0.25)!
+      : cs.primary;
 
   final base = ThemeData(colorScheme: cs);
   final t = base.textTheme;
@@ -130,6 +153,7 @@ ThemeData _build(Color seed, Brightness brightness) {
     extensions: [
       KoloColors(
         seed: seed,
+        accent: accent,
         success: light ? const Color(0xFF2E7D32) : const Color(0xFF81C784),
         warning: light ? const Color(0xFF8A5100) : const Color(0xFFFFB74D),
       ),
@@ -161,12 +185,14 @@ ThemeData _build(Color seed, Brightness brightness) {
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
+        foregroundColor: accent,
         minimumSize: buttonSize,
         padding: buttonPadding,
       ),
     ),
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(
+        foregroundColor: accent,
         minimumSize: buttonSize,
         padding: buttonPadding,
       ),
@@ -190,8 +216,9 @@ ThemeData _build(Color seed, Brightness brightness) {
       errorBorder: inputBorder(BorderSide(color: cs.error)),
       focusedErrorBorder: inputBorder(BorderSide(color: cs.error, width: 2)),
     ),
-    listTileTheme: const ListTileThemeData(
-      contentPadding: EdgeInsets.symmetric(horizontal: 20),
+    listTileTheme: ListTileThemeData(
+      contentPadding: const EdgeInsets.symmetric(horizontal: 20),
+      selectedColor: accent,
     ),
     dividerTheme: DividerThemeData(color: cs.outlineVariant, space: 1),
     snackBarTheme: const SnackBarThemeData(

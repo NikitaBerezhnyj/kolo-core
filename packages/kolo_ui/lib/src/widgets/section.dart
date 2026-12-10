@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../theme.dart';
 import '../tokens.dart';
 
 /// A titled card of rows, parted by hairlines.
@@ -28,7 +29,7 @@ class KoloSection extends StatelessWidget {
               child: Text(
                 title!,
                 style: theme.textTheme.titleSmall?.copyWith(
-                  color: theme.colorScheme.primary,
+                  color: context.koloColors.accent,
                 ),
               ),
             ),

@@ -77,7 +77,9 @@ Everything else stays quiet. The apps are Material 3 on the system font, flat an
 Neutral surfaces carry the family; the seed carries the app.
 
 ### Accent
-`primary`, `primaryContainer` and `secondaryContainer` are generated from the app's seed. `primary` keeps the seed's saturation (Material's fidelity variant) at a tone that holds 4.5:1; containers are the calmer default variant. A warm seed therefore reads deeper than its swatch: Pedali's orange fills buttons as a burnt orange.
+`primary`, `primaryContainer` and `secondaryContainer` are generated from the app's seed. `primary` keeps the seed's saturation (Material's fidelity variant) at a tone that holds 4.5:1; containers are the calmer default variant.
+
+**Warm seeds** (orange, amber: hue 15 to 60) turn brown at that tone, so `primary` is the seed itself with a white label (3:1, accepted to match the app icon). Accent-colored text reads `context.koloColors.accent`, which is darker in the light theme; for every other seed it equals `primary`.
 
 Seeds: Bloody {colors.seed-bloody}, Journi {colors.seed-journi}, Pedali {colors.seed-pedali}, Daili {colors.seed-daili}.
 

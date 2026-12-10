@@ -25,18 +25,26 @@ void main() {
         final card = theme.cardTheme.color!;
         final ground = theme.scaffoldBackgroundColor;
         for (final (name, fg, bg) in [
-          ('primary button', cs.onPrimary, cs.primary),
           ('tonal button', cs.onSecondaryContainer, cs.secondaryContainer),
           ('muted on card', cs.onSurfaceVariant, card),
           ('muted on ground', cs.onSurfaceVariant, ground),
-          ('section title', cs.primary, ground),
-          ('accent on card', cs.primary, card),
+          ('section title', kolo.accent, ground),
+          ('accent on card', kolo.accent, card),
           ('success on card', kolo.success, card),
           ('warning on card', kolo.warning, card),
           ('error on card', cs.error, card),
         ]) {
           expect(contrast(fg, bg), greaterThanOrEqualTo(4.5), reason: name);
         }
+        // Pedali's orange keeps the icon's white label, below the text minimum
+        // by choice.
+        final warm = app == 'Pedali';
+        expect(
+          contrast(cs.onPrimary, cs.primary),
+          greaterThanOrEqualTo(warm ? 3 : 4.5),
+          reason: 'primary button',
+        );
+        if (warm) expect(cs.primary, seed);
       });
     }
   }

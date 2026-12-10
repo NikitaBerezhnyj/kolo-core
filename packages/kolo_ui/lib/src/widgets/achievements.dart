@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../l10n/kolo_localizations.dart';
+import '../theme.dart';
 import '../tokens.dart';
 import 'bottom_action.dart';
 import 'mark.dart';
@@ -229,7 +230,9 @@ class _Details extends StatelessWidget {
               Text(
                 t.achievementCompleted,
                 textAlign: TextAlign.center,
-                style: theme.textTheme.labelLarge?.copyWith(color: cs.primary),
+                style: theme.textTheme.labelLarge?.copyWith(
+                  color: context.koloColors.accent,
+                ),
               ),
               const SizedBox(height: KoloSpace.md),
               FilledButton.icon(
@@ -370,7 +373,7 @@ class _Page extends StatelessWidget {
                     KoloLocalizations.of(context).achievementUnlocked,
                     textAlign: TextAlign.center,
                     style: theme.textTheme.labelLarge?.copyWith(
-                      color: theme.colorScheme.primary,
+                      color: context.koloColors.accent,
                     ),
                   ),
                   const SizedBox(height: KoloSpace.sm),
