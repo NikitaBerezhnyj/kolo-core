@@ -1,6 +1,6 @@
 name: kolo_notifications
 description: Scheduled local notifications of the Kolo apps.
-version: 0.3.6
+version: 0.3.7
 publish_to: none
 resolution: workspace
 environment:
