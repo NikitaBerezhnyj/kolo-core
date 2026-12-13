@@ -64,6 +64,8 @@ The package cannot provide these, so the app does:
 - core library desugaring in the Gradle build;
 - `@drawable/ic_notification`.
 
+`schedule` is inexact by default. With `exact: true` the manifest also declares `USE_EXACT_ALARM` and `SCHEDULE_EXACT_ALARM` (the latter with `android:maxSdkVersion="32"`). Google Play allows `USE_EXACT_ALARM` only to calendar and alarm apps. Without the permission the delivery is inexact again.
+
 ## Sharing and backups
 
 Add `kolo_share`, or `kolo_backup` if the app also has backups, the same way as `kolo_app`, with the matching `path` and the same `ref`.

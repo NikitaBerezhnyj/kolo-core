@@ -16,6 +16,7 @@ void main() {
   late String zone;
   late Map<String, Object?>? launch;
   late List<Object?> pending;
+  late bool exactAllowed;
 
   void mock(MethodChannel channel, Object? Function(MethodCall) answer) =>
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
@@ -28,6 +29,7 @@ void main() {
     zone = 'Europe/Kyiv';
     launch = null;
     pending = [];
+    exactAllowed = true;
     mock(_timezone, (_) => zone);
     mock(_plugin, (call) {
       calls.add(call);
@@ -35,6 +37,7 @@ void main() {
         'initialize' => true,
         'getNotificationAppLaunchDetails' => launch,
         'pendingNotificationRequests' => pending,
+        'canScheduleExactNotifications' => exactAllowed,
         _ => null,
       };
     });
@@ -62,6 +65,34 @@ void main() {
     expect(args['payload'], 'p');
     expect(args['timeZoneName'], 'Europe/Kyiv');
     expect((args['platformSpecifics'] as Map)['channelId'], 'c');
+  });
+
+  Future<String> modeOf({bool? exact}) async {
+    final notifications = KoloNotifications()..init();
+    await notifications.schedule(
+      id: 1,
+      title: 'Title',
+      body: 'Body',
+      when: DateTime.now().add(const Duration(days: 1)),
+      channel: _channel,
+      exact: exact ?? false,
+    );
+    final args = scheduled().single.arguments as Map;
+    return (args['platformSpecifics'] as Map)['scheduleMode'] as String;
+  }
+
+  test('is inexact unless asked otherwise', () async {
+    expect(await modeOf(), 'inexactAllowWhileIdle');
+  });
+
+  test('is exact when asked and allowed', () async {
+    expect(await modeOf(exact: true), 'exactAllowWhileIdle');
+  });
+
+  test('falls back to inexact when exact alarms are not allowed', () async {
+    exactAllowed = false;
+
+    expect(await modeOf(exact: true), 'inexactAllowWhileIdle');
   });
 
   test('skips a time that has passed', () async {

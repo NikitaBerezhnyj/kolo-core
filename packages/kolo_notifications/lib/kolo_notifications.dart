@@ -71,8 +71,10 @@ class KoloNotifications {
   Future<bool?> requestPermission() async =>
       _android?.requestNotificationsPermission();
 
-  /// Does nothing when [when] has passed. The delivery time is inexact: exact
-  /// alarms need a permission Android 14+ no longer grants by default.
+  /// Does nothing when [when] has passed.
+  ///
+  /// The delivery time is inexact, and may drift by an hour, unless [exact] is
+  /// set and the system allows exact alarms; see the README for the permissions.
   Future<void> schedule({
     required int id,
     required String title,
@@ -80,9 +82,14 @@ class KoloNotifications {
     required DateTime when,
     required KoloChannel channel,
     String? payload,
+    bool exact = false,
   }) async {
     await _ready;
     if (when.isBefore(DateTime.now())) return;
+
+    // The permission can be revoked, and the plugin then throws.
+    final asExact =
+        exact && (await _android?.canScheduleExactNotifications() ?? false);
 
     await _plugin.zonedSchedule(
       id,
@@ -99,7 +106,9 @@ class KoloNotifications {
         ),
         iOS: const DarwinNotificationDetails(),
       ),
-      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      androidScheduleMode: asExact
+          ? AndroidScheduleMode.exactAllowWhileIdle
+          : AndroidScheduleMode.inexactAllowWhileIdle,
       uiLocalNotificationDateInterpretation:
           UILocalNotificationDateInterpretation.absoluteTime,
       payload: payload,
