@@ -62,7 +62,15 @@ The package cannot provide these, so the app does:
 - `POST_NOTIFICATIONS` and `RECEIVE_BOOT_COMPLETED` in the Android manifest;
 - the `ScheduledNotificationReceiver` and `ScheduledNotificationBootReceiver` receivers of `flutter_local_notifications`;
 - core library desugaring in the Gradle build;
-- `@drawable/ic_notification`.
+- `@drawable/ic_notification`;
+- R8 rules in `android/app/proguard-rules.pro`, or a release build crashes with "Missing type parameter" when it reads what is scheduled:
+
+  ```
+  -keepattributes Signature
+  -keep,allowobfuscation,allowshrinking class com.google.gson.reflect.TypeToken
+  -keep,allowobfuscation,allowshrinking class * extends com.google.gson.reflect.TypeToken
+  -keep class com.dexterous.** { *; }
+  ```
 
 `schedule` is inexact by default. With `exact: true` the manifest also declares `USE_EXACT_ALARM` and `SCHEDULE_EXACT_ALARM` (the latter with `android:maxSdkVersion="32"`). Google Play allows `USE_EXACT_ALARM` only to calendar and alarm apps. Without the permission the delivery is inexact again.
 
