@@ -36,7 +36,7 @@ class KoloNotifications {
 
   Future<void> _init(void Function(String payload)? onTap) async {
     tz_data.initializeTimeZones();
-    var zone = await FlutterTimezone.getLocalTimezone();
+    var zone = (await FlutterTimezone.getLocalTimezone()).identifier;
     // Some devices still report the old name, which the database dropped.
     if (zone == 'Europe/Kiev') zone = 'Europe/Kyiv';
     try {
